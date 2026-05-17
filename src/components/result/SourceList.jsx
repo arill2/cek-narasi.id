@@ -19,13 +19,13 @@ function SourceItem({ source }) {
         </div>
 
         {source.headline && (
-          <p className="text-gray-500 text-[11px] leading-snug mb-1 line-clamp-2">
+          <p className="text-gray-400 text-[11px] leading-snug mb-1 line-clamp-2">
             {source.headline}
           </p>
         )}
 
         {source.relevanceNote && (
-          <p className="text-gray-700 text-[10px] leading-snug line-clamp-2">
+          <p className="text-gray-300 text-[10px] leading-snug line-clamp-2">
             {source.relevanceNote}
           </p>
         )}
@@ -57,7 +57,7 @@ export default function SourceList({ sources = [] }) {
   return (
     <div className="rounded-xl border border-white/6 bg-gray-800/60 p-4 sm:p-5">
       <div className="flex items-center justify-between mb-4">
-        <p className="text-gray-600 text-xs font-medium tracking-widest uppercase">
+        <p className="text-gray-400 text-xs font-medium tracking-widest uppercase">
           Sumber ({sources.length})
         </p>
 
@@ -77,7 +77,7 @@ export default function SourceList({ sources = [] }) {
       </div>
 
       {sources.length === 0 ? (
-        <p className="text-gray-700 text-xs text-center py-4">Tidak ada sumber ditemukan</p>
+        <p className="text-gray-400 text-xs text-center py-4">Tidak ada sumber ditemukan</p>
       ) : (
         <div>
           {sources.map((source, i) => (
