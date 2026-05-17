@@ -1,7 +1,31 @@
-const API_URL = '/api/groq';
+import Groq from 'groq-sdk';
+
+const apiKey = import.meta.env.VITE_GROQ_API_KEY;
+
+// Inisialisasi SDK jika ada API key di frontend (sangat membantu saat dev/demo agar tidak harus run server proxy)
+const groq = apiKey && apiKey !== 'your_groq_api_key_here'
+  ? new Groq({ apiKey, dangerouslyAllowBrowser: true })
+  : null;
 
 export async function queryGroq(messages) {
-  const res = await fetch(API_URL, {
+  // 1. Jika ada API key langsung di frontend, panggil langsung ke Groq (CORS aman via SDK)
+  if (groq) {
+    try {
+      const completion = await groq.chat.completions.create({
+        model: 'llama-3.3-70b-versatile',
+        messages,
+        temperature: 0.3,
+        max_tokens: 2000,
+        response_format: { type: 'json_object' },
+      });
+      return completion.choices[0]?.message?.content || '';
+    } catch (sdkErr) {
+      console.warn('SDK Direct Call failed, falling back to proxy:', sdkErr);
+    }
+  }
+
+  // 2. Jika tidak ada key langsung atau gagal, gunakan backend proxy /api/groq
+  const res = await fetch('/api/groq', {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({

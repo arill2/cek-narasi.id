@@ -52,7 +52,8 @@ export default function Result() {
   return (
     <div
       ref={pageRef}
-      className="page-wrapper flex flex-col min-h-screen md:h-screen bg-gray-900 md:overflow-hidden overflow-y-auto"
+      className="page-wrapper flex flex-col bg-gray-900 md:h-screen md:overflow-hidden"
+      style={{ minHeight: '100dvh' }}
     >
       <Navbar />
 
