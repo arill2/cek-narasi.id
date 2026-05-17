@@ -1,0 +1,16 @@
+{
+  "name": "CekNarasi.id",
+  "short_name": "CekNarasi",
+  "description": "Platform verifikasi berita berbasis AI — Cek fakta, lawan misinformasi",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0A0A0A",
+  "theme_color": "#0A0A0A",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}
